@@ -6,3 +6,4 @@ python-dotenv
 httpx
 slowapi
 pgvector
+pydantic-settings
