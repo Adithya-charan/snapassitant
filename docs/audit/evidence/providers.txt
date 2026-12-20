@@ -1,0 +1,22 @@
+AREA                         STATUS          DETAIL (no secrets are ever printed)
+----------------------------------------------------------------------------------------------------
+Neon PostgreSQL              WORKING         6308 ms; alembic head=a7c3e91d5b20; pgvector=yes; rows={'users': 11, 'knowledge_documents': 18, 'knowledge_chunks': 72, 'conversations': 10, 'telemetry_events':
+LLM gemma-local              WORKING         available; model=gemma3:1b; 2507 ms; Ready
+LLM groq                     WORKING         available; model=openai/gpt-oss-120b; 365 ms; Ready
+LLM gemini-flash             NOT CONFIGURED  not_configured; model=gemini-2.5-flash; None ms; Awaiting credentials: no API key/model configured
+LLM gemini-pro               NOT CONFIGURED  not_configured; model=gemini-2.5-pro; None ms; Awaiting credentials: no API key/model configured
+LLM openrouter               NOT CONFIGURED  not_configured; model=None; None ms; Awaiting credentials: no API key/model configured
+LLM custom                   NOT CONFIGURED  not_configured; model=None; None ms; Awaiting credentials: no API key/model configured
+Default model id             INFO            gemma-local (realtime/LiveKit voice: groq/openai/gpt-oss-120b)
+Fallback allowed             INFO            allow_model_fallback=True (explicit user selection is tested separately: tests/test_router.py)
+Ollama (local)               WORKING         2221 ms; models=['gemma3:1b', 'qwen3:4b', 'translategemma:4b', 'gemma4:e4b', 'embeddinggemma:latest', 'qwen3-vl:8b', 'gemma4:12b', 'llama3.2:1b']
+LiveKit server API           WORKING         create/list/delete room 3954 ms; participants=0; url_scheme=wss; err=-
+Beyond Presence API key      WORKING         GET /v1/auth/verify -> 204 (204 = valid) 602 ms 
+Beyond Presence avatar id    WORKING         is a real avatar: name='Nelly - Office' status=available model=genesis-2 visibility=public
+Beyond Presence usage/plan   INFO            GET /v1/usage -> 200; {"period_start":"2026-12-20T04:49:00+00:00","period_end":"2027-01-20T04:49:00+00:00","included_seconds":1500,"used_seconds":0,"remaining_s
+Sarvam TTS->STT en           WORKING         tts 102 KB in 830 ms; stt 316 ms; word-overlap 100%; heard='Hello, my course is not opening after payment.'
+Sarvam TTS->STT hi           WORKING         tts 124 KB in 831 ms; stt 405 ms; word-overlap 100%; heard='नमस्ते, भुगतान के बाद मेरा कोर्स नहीं खुल रहा है।'
+Sarvam TTS->STT te           WORKING         tts 165 KB in 1043 ms; stt 1112 ms; word-overlap 100%; heard='నమస్కారం, చెల్లింపు తర్వాత నా కోర్సు తెరుచుకోవడం లేదు.'
+n8n instance                 NOT CONFIGURED  workflow JSON files in repo: ['callback-requested.json', 'escalation-accepted.json', 'escalation-created.json', 'ticket-sla-follow-up.json', 'ticket-updated.jso
+Sentry / OTel                NOT CONFIGURED  sentry=False otlp=False
+TURN relay                   NOT CONFIGURED  turn_urls set=False; stun=stun:stun.l.google.com:19302

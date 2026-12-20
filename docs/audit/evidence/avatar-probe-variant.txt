@@ -1,0 +1,14 @@
+agent participant (kind=agent) joined the room
+POST /v1/sessions (documented avatar-worker token) -> 201 in 4065 ms
+
+--- room events as seen by the student ---
+ 0.24s student connected; participants already present: ['resolveiq-agent']
+ 0.32s participant joined: identity='bey-avatar-agent' kind=PARTICIPANT_KIND_AGENT attributes={'lk.publish_on_behalf': 'resolveiq-agent'}
+ 0.53s track published by 'bey-avatar-agent': kind=KIND_AUDIO source=SOURCE_MICROPHONE
+ 0.64s subscribed to KIND_AUDIO track from 'bey-avatar-agent'
+ 0.83s track published by 'bey-avatar-agent': kind=KIND_VIDEO source=SOURCE_CAMERA
+ 0.93s subscribed to KIND_VIDEO track from 'bey-avatar-agent'
+
+remote participants: [('resolveiq-agent', 'PARTICIPANT_KIND_AGENT', {}, []), ('bey-avatar-agent', 'PARTICIPANT_KIND_AGENT', {'lk.publish_on_behalf': 'resolveiq-agent'}, [('KIND_AUDIO', 'SOURCE_MICROPHONE'), ('KIND_VIDEO', 'SOURCE_CAMERA')])]
+video frames: 469 (size (1920, 1080), first at  0.98s) | audio frames: 1959 (peak 0)
+end session -> 200

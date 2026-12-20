@@ -1,0 +1,22 @@
+PASS lesson 1 (free preview) loads a real video
+PASS page shows the honest 'demo video: same clip' label
+PASS assistant did NOT refuse (no 'I don't have that information' / no help-article miss)
+PASS answer separates 'verified by the server' from 'reported by your browser'
+PASS names the current lesson from the page context
+PASS states the measured root cause: one file served for every lesson
+PASS includes the live player state the browser reported
+PASS says it cannot edit source code and gives developer details (file, function)
+PASS no signed token or invented URL leaks into the answer
+PASS reply is evidence, not knowledge-base citations; marked as changing nothing
+PASS answer is visible in the assistant panel
+PASS read-only tool call audited (permission read_only, status ok)  [rows=1]
+PASS ordinary question stays grounded: cited knowledge-base sources, no investigation
+PASS lesson 2 is honestly blocked for a not-enrolled student (page shows the reason code)
+PASS diagnosis follows the evidence: access denied (NOT_ENROLLED), NOT blamed on the demo clip
+PASS reported player state is 'blocked' with the API status
+PASS (setup) simulated enrolment of the test student
+PASS after enrolment: access allowed (verified) and same-clip finding reported
+PASS no uncaught page errors
+
+19/19 checks passed
+exit=0

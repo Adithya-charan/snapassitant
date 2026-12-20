@@ -1,0 +1,126 @@
+{
+  "name": "ResolveIQ · SLA follow-up reminders",
+  "nodes": [
+    {
+      "id": "schedule",
+      "name": "Every 2 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fetch",
+      "name": "Get open tickets",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $env.RESOLVEIQ_API_BASE }}/api/v1/tickets?status=open",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_ME",
+          "name": "ResolveIQ staff token (Authorization: Bearer …)"
+        }
+      }
+    },
+    {
+      "id": "find-overdue",
+      "name": "Find overdue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const now = Date.now();\nconst late = $input.all().map(i => i.json).filter(t => t.sla_due_at && new Date(t.sla_due_at).getTime() < now);\nif (!late.length) return [];\nreturn [{ json: { text: ':hourglass: ' + late.length + ' ticket(s) past their response time:\\n' + late.map(t => `• ${t.title} (${t.student_name}, ${t.priority})`).join('\\n') } }];"
+      }
+    },
+    {
+      "id": "post-to-support-channel",
+      "name": "Post to support channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Every 2 hours": {
+      "main": [
+        [
+          {
+            "node": "Get open tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get open tickets": {
+      "main": [
+        [
+          {
+            "node": "Find overdue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find overdue": {
+      "main": [
+        [
+          {
+            "node": "Post to support channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "pinData": {},
+  "staticData": null
+}

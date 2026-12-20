@@ -1,0 +1,2 @@
+same-origin XHR from inside the sandbox -> HTTP 200 {"status":"ok","database":"ok","pgvector
+has fetch: function | has importScripts: function | has document: undefined | has localStorage: undefined

@@ -1,0 +1,27 @@
+PASS  openapi routes discovered                      114 operations / 108 paths
+FAIL  anonymous access to protected routes           GET /health/integrations -> 200
+PASS  anonymous requests never cause a 5xx           ok
+PASS  student token on staff/dev/analytics routes    21 routes all refused (403/404/422)
+PASS  token: payload edited to role=admin (bad signature) HTTP 401
+PASS  token: alg=none                                HTTP 401
+PASS  token: expired                                 HTTP 401
+PASS  token: garbage                                 HTTP 401
+PASS  isolation: read other student's conversation   HTTP 404
+PASS  isolation: post into other student's conversation HTTP 404
+PASS  isolation: escalate other student's conversation HTTP 404
+PASS  robustness: login SQL-injection-like email     HTTP 422
+PASS  robustness: login wrong JSON types             HTTP 422
+PASS  robustness: register weak/short password       HTTP 422
+PASS  robustness: message 3000 chars (limit 2000)    HTTP 422
+PASS  robustness: message with NUL byte              HTTP 200
+PASS  robustness: message as wrong type              HTTP 422
+PASS  robustness: invalid uuid in path               HTTP 422
+PASS  robustness: huge JSON body (2 MB)              HTTP 422
+PASS  stored XSS payload accepted as inert text (UI escapes; see grep) HTTP 200
+PASS  CORS: foreign origin is not allowed            HTTP 400, ACAO=None
+PASS  CORS: configured origin is allowed             ACAO=http://localhost:5173
+FAIL  security headers present on API responses      missing: x-content-type-options, x-frame-options, strict-transport-security, content-security-policy, referrer-policy
+INFO  API docs exposed (/docs)                       HTTP 200 (environment=development; should be disabled in production)
+PASS  login brute-force is rate limited (429)        status sequence: [401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 429, 429, 429, 429]
+
+22 passed, 2 failed, 1 informational

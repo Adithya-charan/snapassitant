@@ -1,0 +1,48 @@
+{"q": "I paid for a course but I can't see it in my account", "expected": "Course not accessible"}
+{"q": "course not showing after payment", "expected": "Course not accessible"}
+{"q": "bought the course yesterday, still no access", "expected": "Course not accessible"}
+{"q": "how do I refresh enrolment", "expected": "Course not accessible"}
+{"q": "I paid with a different email than my account email", "expected": "Course not accessible"}
+{"q": "payment done but course not opening", "expected": "Course not accessible"}
+{"q": "where do I find the courses I bought", "expected": "Course Access"}
+{"q": "how long do I have access to a course", "expected": "Course Access"}
+{"q": "course videos keep buffering", "expected": "Course Access"}
+{"q": "my payment is pending for a long time", "expected": "Payments"}
+{"q": "money was debited but order failed", "expected": "Payments"}
+{"q": "which payment methods do you accept", "expected": "Payments"}
+{"q": "where can I download my invoice", "expected": "Payments"}
+{"q": "can I use two coupons on one order", "expected": "Payments"}
+{"q": "how do I reset my password", "expected": "Login and Authentication"}
+{"q": "reset link not working", "expected": "Login and Authentication"}
+{"q": "account locked after wrong password attempts", "expected": "Login and Authentication"}
+{"q": "I keep getting logged out", "expected": "Login and Authentication"}
+{"q": "I can't sign in to my account", "expected": "Cannot sign in"}
+{"q": "I signed up with Google, how do I log in", "expected": "Login and Authentication"}
+{"q": "verification email not received", "expected": "Account Verification"}
+{"q": "how long is the email verification link valid", "expected": "Account Verification"}
+{"q": "OTP for phone verification expired", "expected": "Account Verification"}
+{"q": "how do I enroll in a free course", "expected": "Course Enrollment"}
+{"q": "can I switch to another course after enrolling", "expected": "Course Enrollment"}
+{"q": "how do I cancel my pro subscription", "expected": "Subscriptions"}
+{"q": "my subscription renewal failed", "expected": "Subscriptions"}
+{"q": "what does the pro plan include", "expected": "Subscriptions"}
+{"q": "my certificate has not been generated", "expected": "Certificates"}
+{"q": "how do I correct my name on the certificate", "expected": "Certificates"}
+{"q": "how to verify a certificate id", "expected": "Certificates"}
+{"q": "how do I change my email address", "expected": "Profile Management"}
+{"q": "how do I delete my account", "expected": "Profile Management"}
+{"q": "the online compiler is not running my code", "expected": "Technical Issues"}
+{"q": "page shows a blank screen", "expected": "Technical Issues"}
+{"q": "which browsers are supported", "expected": "Technical Issues"}
+{"q": "what is your refund policy", "expected": "Support Policies"}
+{"q": "when are support agents available", "expected": "Support Policies"}
+{"q": "how fast will my ticket get a response", "expected": "Support Policies"}
+{"q": "are techsnap courses free", "expected": "Frequently Asked Questions"}
+{"q": "what is the weather in Hyderabad today", "expected": null}
+{"q": "who won the cricket world cup", "expected": null}
+{"q": "write me a python script to scrape websites", "expected": null}
+{"q": "what is the capital of France", "expected": null}
+{"q": "can you recommend a good biryani place", "expected": null}
+{"q": "how do I invest in mutual funds", "expected": null}
+{"q": "tell me a joke", "expected": null}
+{"q": "what's the price of bitcoin", "expected": null}

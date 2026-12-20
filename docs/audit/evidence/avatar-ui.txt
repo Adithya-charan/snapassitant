@@ -1,0 +1,2 @@
+UI claims the avatar is connected after 9.0s ('Avatar preview — it is connected …' text shown)
+what the student sees after 12 s: {'video_elements': 0, 'audio_elements': 0, 'video': None, 'text': 'AI voice\nAn AI assistant, not a person. Use “Talk to a human” for a real agent.\n\nAvatar preview — it is connected but not yet lip-synced to replies.\n\nSpeak\nTap the mic and speak'}

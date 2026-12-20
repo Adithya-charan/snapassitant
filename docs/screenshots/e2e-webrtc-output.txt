@@ -1,0 +1,88 @@
+PASS agent sees the student's request in the existing admin panel
+PASS accepting opens the case with the AI summary and full conversation (no re-explaining)
+PASS student UI shows the human agent joined the SAME conversation
+PASS mic denied: student sees a clear 'blocked' message and NO call was placed
+PASS   ...nothing was recorded server-side for the denied attempt
+PASS after granting permission, Retry clears the problem
+PASS agent gets an incoming-call notification
+PASS student cancellation: ringing stops on the agent side
+PASS agent rejection is shown honestly to the student
+    student [rtc] 13832 ws call.ringing ringing
+    agent   [rtc] 37970 ws call.ringing ringing
+    student [rtc] 16813 ws call.cancelled cancelled
+    agent   [rtc] 40950 ws call.cancelled cancelled
+    student [rtc] 21873 ws call.requested ringing
+    agent   [rtc] 46011 ws call.requested ringing
+    student [rtc] 21886 ws call.ringing ringing
+    agent   [rtc] 46027 ws call.ringing ringing
+    agent   [rtc] 50355 ws call.rejected rejected
+    student [rtc] 26219 ws call.rejected rejected
+    student [rtc] 31258 ws call.requested ringing
+    agent   [rtc] 55395 ws call.requested ringing
+    student [rtc] 31271 ws call.ringing ringing
+    agent   [rtc] 55413 ws call.ringing ringing
+    student [rtc] 35057 ws call.accepted accepted
+    agent   [rtc] 59194 ws call.accepted accepted
+    student [rtc] 37886 offer sent 
+    student [rtc] 37893 gathering gathering
+    agent   [rtc] 62030 ws call.offer 
+    student [rtc] 37916 local candidate host udp
+    student [rtc] 37917 local candidate host udp
+    student [rtc] 37919 local candidate host udp
+    student [rtc] 38033 local candidate host tcp
+    student [rtc] 38034 local candidate host tcp
+    student [rtc] 38035 local candidate host tcp
+    student [rtc] 38043 local candidate srflx udp
+    student [rtc] 39269 ws call.connecting connecting
+    agent   [rtc] 64432 ws call.connecting connecting
+    agent   [rtc] 64432 ws call.ice_candidate 
+    agent   [rtc] 64433 ws call.ice_candidate 
+    agent   [rtc] 64433 ws call.ice_candidate 
+    agent   [rtc] 64433 ws call.ice_candidate 
+    agent   [rtc] 64434 ws call.ice_candidate 
+    agent   [rtc] 64434 ws call.ice_candidate 
+    agent   [rtc] 64434 ws call.ice_candidate 
+    agent   [rtc] 64783 answer sent
+    agent   [rtc] 64790 gathering gathering
+    student [rtc] 40658 ws call.answer 
+    agent   [rtc] 64798 ice checking
+    agent   [rtc] 64801 local candidate host udp
+    agent   [rtc] 64804 local candidate host udp
+    agent   [rtc] 64806 pc connecting
+    agent   [rtc] 64813 local candidate host udp
+    agent   [rtc] 64861 ice connected
+    agent   [rtc] 64861 gathering complete
+    agent   [rtc] 64862 local candidate end 
+    agent   [rtc] 64870 pc connected
+    student [rtc] 40816 ws call.ice_candidate 
+    student [rtc] 40818 ice checking
+    student [rtc] 40819 ice connected
+    student [rtc] 40822 ws call.ice_candidate 
+    student [rtc] 40824 ws call.ice_candidate 
+    student [rtc] 40824 ws call.ice_candidate 
+    student [rtc] 40825 pc connecting
+    student [rtc] 40826 gathering complete
+    student [rtc] 40826 local candidate end 
+    student [rtc] 40827 pc connected
+    agent   [rtc] 64969 ws call.ice_candidate 
+    student [rtc] 43077 ws call.connected connected
+    agent   [rtc] 67213 ws call.connected connected
+PASS both sides reach CONNECTED (server-confirmed by both peer connections)  [11.4s]
+PASS audio really flows student<-agent and agent<-student (inbound RTP bytes > 0 on both)  [stu rx=12062B agent rx=10400B]
+PASS ICE route is reported (direct on one machine)  [direct]
+PASS call timer is running on both sides
+PASS mute toggles (button shows Unmute)
+PASS agent chat reaches the student's chat DURING the call (same conversation)
+PASS student chat reaches the agent during the call; the AI never answers over the human  [agent,student]
+PASS after the network blip the call is still connected and signalling reconnected  [state=connected]
+PASS end call: both sides show ended
+PASS conversation continues after the call (agent can still chat, case still open)
+PASS DB: states persisted (cancelled, rejected, ended)  [['cancelled', 'rejected', 'ended']]
+PASS DB: connected_at + duration recorded, no failure reason  [30s]
+PASS DB: lifecycle events include connected -> ended  [requested,ringing,accepted,connecting,connected,ended]
+PASS DB: still exactly ONE conversation for the student
+PASS mark resolved: student is told, ticket resolved with the note
+PASS no uncaught page errors in either browser
+
+25/25 checks passed
+exit=0

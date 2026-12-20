@@ -1,0 +1,46 @@
+setup: student asked twice; AI decision on 2nd turn = ANSWER
+
+=== 1. duplicate requests (including a simultaneous double/triple click) ===
+   FAIL  4 simultaneous 'talk to a human' requests create ONE open escalation  [distinct ids returned=4, open rows in DB=4, tickets=4]
+   PASS  a later repeat request reuses the same escalation  [HTTP 201]
+
+=== 2. unauthorized access while it is pending ===
+   PASS  anonymous cannot accept  []
+   PASS  a student cannot accept  []
+   PASS  a student cannot see the agent queue  []
+   PASS  another student cannot read the escalation  []
+   PASS  another student cannot cancel it  []
+
+=== 3. the agent sees everything (the student never has to re-explain) ===
+   PASS  agent context holds the student's own words  [9 messages]
+   PASS  agent context has an AI summary and the steps already tried  [tried=['access-relogin', 'access-cache']]
+
+=== 4. two agents accept at the very same instant ===
+   PASS  exactly one agent wins (200) and the other is refused (409)  [codes=[200, 409]]
+
+=== 5. ownership after the accept ===
+   PASS  student sees the escalation accepted and the agent's name  [agent=Rahul Verma]
+   PASS  the other agent cannot read the case  []
+   PASS  the other agent cannot send messages in it  []
+   PASS  the other agent cannot resolve it  []
+   PASS  the other agent cannot reassign it to someone else  []
+   PASS  the owning agent can message the student in the SAME conversation  [HTTP 200]
+   PASS  conversation is marked 'human' and the agent message is in it  [status=human]
+   PASS  the AI stays silent while a human owns the case  [decision=HUMAN]
+
+=== 6. admin reassignment ===
+   PASS  an ordinary agent cannot assign a case to someone else  []
+   FAIL  an admin can reassign it  [HTTP 403]
+   FAIL  the new owner can now message; the old owner cannot  []
+
+=== 7. resolve ===
+   PASS  resolve without a real note is refused  []
+   PASS  resolve with a note closes the human case and returns the same conversation to the AI  [HTTP 200]
+
+=== 8. reject and cancel ===
+   PASS  a declined request disappears for that agent only  [reject HTTP 204]
+   PASS  the other agent can still accept it  []
+   PASS  student can cancel a pending request; an agent can then no longer accept it  [cancel HTTP 200]
+
+23/26 checks passed; FAILED: 4 simultaneous 'talk to a human' requests create ONE open escalation; an admin can reassign it; the new owner can now message; the old owner cannot
+exit=1

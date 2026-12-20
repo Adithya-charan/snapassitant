@@ -1,0 +1,8 @@
+Beyond Presence provider-side session list (GET /v1/sessions, newest 10, statuses only; no keys/ids) after the audit probes:
+- 9 sessions are in status "to_start": created by POST /v1/sessions with the product's token shape (identity bey-avatar-agent, kind STANDARD, no
+  lk.publish_on_behalf attribute, no agent participant in the room). The provider never started them -> no video/audio was ever published
+  (matches avatar-probe.txt: 0 video frames, 0 audio frames, no track publications in 20 s).
+- 1 session is "completed" with started_at/ended_at ~23 s apart: the documented-protocol probe (avatar-probe-variant.txt: kind=agent + attribute
+  lk.publish_on_behalf + an agent participant in the room) -> audio + 1080p video published within ~1 s, 469 video frames in 20 s.
+Usage after all probes: included_seconds=1500, used_seconds=12, remaining_seconds=1488 (only the started session was billed).
+Cleanup: leftover test sessions were ended through POST /v1/sessions/{id}/end (10 end requests: 3 returned 200, 7 returned 409 = already ended/not started).

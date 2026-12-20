@@ -1,0 +1,116 @@
+{
+  "name": "ResolveIQ · Escalation created",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "ResolveIQ event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "resolveiq-escalation-created",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "escalation-created",
+        "responseMode": "onReceived",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "verify-signature",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Fail closed: reject anything not signed by ResolveIQ (HMAC-SHA256 of the raw body).\nconst crypto = require('crypto');\nconst secret = $env.RESOLVEIQ_HMAC_SECRET;\nif (!secret) throw new Error('RESOLVEIQ_HMAC_SECRET is not set in n8n; refusing unsigned events');\nconst raw = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst given = ($input.first().json.headers['x-resolveiq-signature'] || '').replace('sha256=', '');\nconst want = crypto.createHmac('sha256', secret).update(raw).digest('hex');\nconst a = Buffer.from(given.padEnd(want.length, '0')), b = Buffer.from(want);\nif (given.length !== want.length || !crypto.timingSafeEqual(a, b)) throw new Error('Invalid ResolveIQ signature');\nreturn [{ json: JSON.parse(raw.toString('utf8')) }];"
+      }
+    },
+    {
+      "id": "format-alert",
+      "name": "Format alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const d = $json.data;\nconst avail = d.agents_available ? 'An agent is online and has been rung.' : ':warning: No agent is online — expect a callback request.';\nreturn [{ json: { text: `:rotating_light: *New escalation* (${d.reason.replace(/_/g,' ')}) from ${d.student}\\nCategory: ${d.category || 'unclassified'}\\n${avail}\\n\\n${d.summary}` } }];"
+      }
+    },
+    {
+      "id": "post-to-support-channel",
+      "name": "Post to support channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "ResolveIQ event": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Format alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format alert": {
+      "main": [
+        [
+          {
+            "node": "Post to support channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [],
+  "pinData": {},
+  "staticData": null
+}

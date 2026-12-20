@@ -1,0 +1,24 @@
+PASS login redirects a student to /dashboard
+PASS monitoring is OFF by default
+PASS consent is stored server-side
+PASS normal browsing raises no incident (negative control)  [0 incidents]
+PASS course page tells the student their access is not active
+PASS lesson shows an honest error (real HTTP 403)
+PASS ResolveIQ nudges the student without being asked
+PASS assistant knows which page the student is on  [Looking at: Lesson player · watching for problems]
+PASS exactly one production incident, grouped (not one per retry)  [['playback_failure']]
+PASS investigation reaches 'awaiting approval' with a cause  [24s]
+PASS student is told the cause in plain language  [We found the likely cause: Payment succeeded but course access was never granted (sync gap]
+PASS Browser Agent evidence recorded  [Opened /learn/FULLSTACK-101/FULLSTACK-101-L2; video readyState=None error=None; 2 failed request(s); 3 console]
+PASS browser evidence includes a screenshot (consented)
+PASS diagnosis confirmed from deterministic checks  [confirmed]
+PASS fix applied and independently verified
+PASS platform state really changed (access now active)  [active]
+PASS every action is in the audit log  [6]
+PASS blocked lesson re-checks itself after the verified fix (no manual refresh)
+PASS video really plays after the fix  [currentTime=2.5s]
+PASS no uncaught JavaScript errors during the run
+restored seeded state (access not_granted, consent off, test incidents removed)
+
+20/20 checks passed
+exit 0

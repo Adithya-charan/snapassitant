@@ -1,0 +1,15 @@
+PASS admin lands on the agent console
+PASS Developer Mode lists the scenarios, labelled SIMULATED  [11 scenarios]
+PASS the normal-activity control is marked 'must raise nothing'
+PASS access-denied scenario ran the real pipeline and PASSED  [ → detected: playback_failure · root cause: access_not_synced (confirmed) · final: verified_resolved detected: yes root cause correct: yes o]
+PASS scenario reports the root cause and a verified final state
+PASS negative control raised no incident and PASSED
+PASS incident detail shows hypotheses, evidence and the audit trail
+PASS developer incidents are labelled simulated
+PASS incident list page renders for staff
+PASS a non-admin agent cannot run scenarios
+PASS a non-admin agent can open the incident list
+PASS no uncaught JavaScript errors
+cleaned up 2 fixture user(s)
+
+12/12 checks passed

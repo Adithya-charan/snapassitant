@@ -1,0 +1,20 @@
+@import "@fontsource-variable/mona-sans";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+    font-size: 16px; line-height: 1.5;
+  }
+  h1, h2, h3 { letter-spacing: -0.025em; }
+  :focus-visible { outline: 2px solid #EE11BD; outline-offset: 2px; }
+  ::selection { background: #3C0D57; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,11 @@
+POST /voice/avatar/session -> 200 in 7874 ms
+room prefix ok: True | session id present: True | wss: True
+
+--- what happened in the room during 20s (no audio was sent to the avatar by anyone) ---
+ 0.34s student connected; participants already present: []
+ 0.60s participant joined: identity='bey-avatar-agent' kind=PARTICIPANT_KIND_STANDARD attributes={}
+
+remote participants at the end: [('bey-avatar-agent', 'PARTICIPANT_KIND_STANDARD', {}, [])]
+video frames received: 0 (size None, first at None)
+audio frames received: 0 (peak amplitude 0, first at None)
+POST .../end -> 204
